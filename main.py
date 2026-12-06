@@ -1079,19 +1079,13 @@ async def chat(
             repr(e)
         )
 
-
-    # ========================================================
     # GET RECENT CONVERSATION
-    # ========================================================
 
     conversation = get_messages(
         user_id,
         limit=MAX_HISTORY_MESSAGES
     )
 
-
-    # The current message is already stored in the database.
-    #
     # Do not send it twice to Gemini.
     if conversation:
 
@@ -1103,22 +1097,15 @@ async def chat(
 
         conversation_history = []
 
-
-    # ========================================================
     # GET MEMORIES
-    # ========================================================
 
     memories = get_memories(
         user_id
     )
 
-
-    # ========================================================
     # GENERATE RESPONSE
-    # ========================================================
 
     try:
-
         assistant_response = (
             generate_gemini_response(
 
@@ -1131,13 +1118,11 @@ async def chat(
             )
         )
 
-
     except Exception as e:
 
         error_text = str(
             e
         ).lower()
-
 
         print()
         print(
@@ -1156,10 +1141,7 @@ async def chat(
             "============================================"
         )
 
-
-        # ----------------------------------------------------
         # RATE LIMIT
-        # ----------------------------------------------------
 
         if (
             "429" in error_text
