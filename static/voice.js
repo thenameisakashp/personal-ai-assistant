@@ -25,10 +25,7 @@
 
     "use strict";
 
-
-    /* ========================================
-       ELEMENTS
-    =========================================== */
+    /* ELEMENTS */
 
     const voiceButton =
         document.getElementById("voice-btn");
@@ -40,12 +37,9 @@
         document.getElementById("voice-status");
 
 
-    /* ================================
-       BASIC CHECK
-    ==================================== */
+    /* BASIC CHECK */
 
     if (!voiceButton) {
-
         console.warn(
             "Iraa V1: Voice button was not found."
         );
@@ -62,31 +56,23 @@
     }
 
 
-    /* =============================
-       SPEECH RECOGNITION SUPPORT
-    ================================ */
+    /* SPEECH RECOGNITION SUPPORT */
 
     const SpeechRecognition =
         window.SpeechRecognition ||
         window.webkitSpeechRecognition;
-
-
     if (!SpeechRecognition) {
-
         console.error(
             "Iraa V1: Speech Recognition is not supported by this browser."
         );
 
-
         voiceButton.disabled =
             true;
-
 
         voiceButton.title =
             "Voice recognition is not supported in this browser.";
 
-
-        if (voiceStatus) {
+        if (voicetatus) {
 
             voiceStatus.textContent =
                 "Voice recognition is not supported in this browser.";
