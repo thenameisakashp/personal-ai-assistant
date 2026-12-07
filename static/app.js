@@ -1,115 +1,77 @@
-/* =========================================================
-   IRAA — APPLICATION PAGE
+/* IRAA — APPLICATION PAGE
    User-specific Chat + Memory + Logout + Auto Scroll
-   V1 Voice Integration
-   ========================================================= */
+   V1 Voice Integration */
 
 document.addEventListener("DOMContentLoaded", async () => {
-
     console.log("Iraa: Application page loaded.");
 
-    /* =====================================================
-       SUPABASE
-       ===================================================== */
+    /*SUPABASE */
 
     if (typeof supabaseClient === "undefined") {
-
         console.error(
             "Iraa: Supabase client is missing."
         );
-
         return;
     }
 
-
-    /* =====================================================
-       ELEMENTS
-       ===================================================== */
+    /* ELEMENTS*/
 
     const chatContainer =
         document.getElementById("chat-container");
-
     const messagesEl =
         document.getElementById("messages");
-
     const welcomeEl =
         document.getElementById("welcome");
-
     const messageInput =
         document.getElementById("message-input");
-
     const sendButton =
         document.getElementById("send-btn");
-
     const voiceButton =
         document.getElementById("voice-btn");
-
     const currentUser =
         document.getElementById("current-user");
-
     const logoutButton =
         document.getElementById("logout-btn");
-
     const memoryButton =
         document.getElementById("memory-btn");
-
     const memoryPanel =
         document.getElementById("memory-panel");
-
     const closeMemory =
         document.getElementById("close-memory");
-
     const overlay =
         document.getElementById("overlay");
-
     const memoryList =
         document.getElementById("memory-list");
-
     const clearMemories =
         document.getElementById("clear-memories");
 
 
-    /* =====================================================
-       VOICE
-       ===================================================== */
+    /* VOICE */
 
     if (voiceButton) {
-
         console.log(
             "Iraa V1: Voice button found."
         );
-
     } else {
-
         console.warn(
             "Iraa V1: Voice button not found."
         );
-
     }
 
 
-    /* =====================================================
-       AUTO SCROLL
-       ===================================================== */
+    /* AUTO SCROLL */
 
     function scrollToLatest(
         smooth = true
     ) {
-
         if (!chatContainer) {
             return;
         }
-
-
         requestAnimationFrame(() => {
-
             requestAnimationFrame(() => {
-
                 chatContainer.scrollTo({
-
                     top:
                         chatContainer.scrollHeight,
-
                     behavior:
                         smooth
                             ? "smooth"
@@ -117,172 +79,110 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 });
 
-
                 setTimeout(() => {
-
                     chatContainer.scrollTop =
                         chatContainer.scrollHeight;
-
                 }, smooth ? 350 : 0);
-
             });
-
         });
-
     }
 
-
-    /* =====================================================
-       SESSION
-       ===================================================== */
+    /* SESSION */
 
     let session = null;
-
     let user = null;
-
-
     try {
-
         const {
             data,
             error
         } =
             await supabaseClient.auth.getSession();
-
 
         if (
             error ||
             !data?.session?.user
         ) {
-
             console.log(
                 "Iraa: No valid session."
             );
-
             window.location.href = "/";
-
             return;
         }
-
-
         session =
             data.session;
-
         user =
             session.user;
-
-
         console.log(
             "Iraa: Authenticated as:",
             user.email
         );
-
-
         console.log(
             "Iraa: Supabase User ID:",
             user.id
         );
 
-
-        /* =================================================
-           USER NAME
-           ================================================= */
-
+        /*  USER NAME */
         const name =
             user.user_metadata?.name ||
             user.user_metadata?.full_name ||
             user.email?.split("@")[0] ||
             "User";
-
-
         if (currentUser) {
-
             currentUser.textContent =
                 name;
-
         }
 
-
     } catch (error) {
-
         console.error(
             "Iraa: Session error:",
             error
         );
-
         window.location.href = "/";
-
         return;
     }
 
 
-    /* =====================================================
-       AUTH HEADERS
-       ===================================================== */
+    /* AUTH HEADERS */
 
     async function getAuthHeaders() {
-
         const {
             data,
             error
         } =
             await supabaseClient.auth.getSession();
-
-
         if (
             error ||
             !data?.session?.access_token
         ) {
-
             throw new Error(
                 "Your session has expired. Please log in again."
             );
         }
-
-
         return {
-
             "Content-Type":
                 "application/json",
-
             "Authorization":
                 `Bearer ${data.session.access_token}`
-
         };
-
     }
 
-
-    /* =====================================================
-       ADD MESSAGE
-       ===================================================== */
+    /* ADD MESSAGE */
 
     function addMessage(
         role,
         content
     ) {
-
         if (!messagesEl) {
             return null;
         }
-
-
         const message =
             document.createElement("div");
-
-
         message.className =
             `message ${role}-message`;
-
-
         const label =
             document.createElement("div");
-
-
         label.className =
             "message-label";
-
-
         label.textContent =
             role === "user"
                 ? "You"
@@ -375,37 +275,28 @@ document.addEventListener("DOMContentLoaded", async () => {
                     return;
                 }
 
-
                 const message =
                     document.createElement("div");
-
 
                 message.className =
                     `message ${item.role}-message`;
 
-
                 const label =
                     document.createElement("div");
 
-
                 label.className =
                     "message-label";
-
 
                 label.textContent =
                     item.role === "user"
                         ? "You"
                         : "Iraa";
 
-
                 const text =
                     document.createElement("div");
 
-
                 text.className =
                     "message-content";
-
-
                 text.textContent =
                     item.content;
 
