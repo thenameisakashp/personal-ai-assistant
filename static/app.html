@@ -13,34 +13,25 @@
         href="/static/app.css?v=1" >
 </head>
 <body>
-
 <div id="app" class="app">
 
     <!--TOP BAR -->
-
     <header class="topbar">
-
         <div class="topbar-left">
-
             <div class="app-logo">
                 ✦
             </div>
-
             <div>
                 <h1>Iraa</h1>
                 <p>Your personal AI assistant</p>
             </div>
-
         </div>
 
-
         <div class="topbar-right">
-
             <span
                 id="current-user"
                 class="current-user"
             ></span>
-
 
             <button
                 id="memory-btn"
@@ -49,8 +40,6 @@
             >
                 🧠 Memory
             </button>
-
-
             <button
                 id="logout-btn"
                 class="top-button logout"
@@ -58,42 +47,31 @@
             >
                 Logout
             </button>
-
         </div>
-
     </header>
 
     <!--MAIN WORKSPACE-->
-
     <main class="workspace">
-
         <section
             id="chat-container"
             class="chat-container"
         >
-
             <!-- WELCOME SCREEN -->
-
             <div
                 id="welcome"
                 class="welcome"
             >
-
                 <div class="welcome-logo">
                     ✦
                 </div>
-
                 <h2>
                     Hello, I'm Iraa.
                 </h2>
-
                 <p>
                     Your personal AI assistant.
                     What would you like to work on?
                 </p>
-
             </div>
-
 
             <!-- CHAT MESSAGES -->
 
@@ -101,21 +79,14 @@
                 id="messages"
                 class="messages"
             ></div>
-
         </section>
-
     </main>
-
-
     <!-- CHAT INPUT AREA -->
 
     <div class="chat-input-area">
-
         <div class="chat-input">
 
-
             <!-- V1 VOICE BUTTON -->
-
             <button
                 id="voice-btn"
                 class="voice-button"
@@ -126,16 +97,13 @@
                 🎙️
             </button>
 
-
             <!--TEXT INPUT-->
-
             <input
                 type="text"
                 id="message-input"
                 placeholder="Message Iraa..."
                 autocomplete="off"
             >
-
 
             <!-- SEND BUTTON-->
 
@@ -146,11 +114,8 @@
                 <span>Send</span>
                 <span>→</span>
             </button>
-
         </div>
-
     </div>
-
 
     <!-- VOICE STATUS
          This will be controlled by voice.js.
@@ -165,33 +130,24 @@
         aria-live="polite"
     ></div>
 
-
     <!-- OVERLAY -->
-
     <div
         id="overlay"
         class="overlay"
     ></div>
 
-
     <!--MEMORY PANEL -->
-
     <aside
         id="memory-panel"
         class="memory-panel">
-
         <div class="memory-header">
-
             <div>
-
                 <h2>
                     🧠 Memory
                 </h2>
-
                 <p>
                     What Iraa remembers about you
                 </p>
-
             </div>
             <button
                 id="close-memory"
@@ -199,7 +155,6 @@
             >
                 ×
             </button>
-
         </div>
         <div
             id="memory-list"
@@ -212,34 +167,21 @@
         >
             Clear all memories
         </button>
-
     </aside>
-
 </div>
 
-
 <!-- SUPABASE -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-
 <!-- SUPABASE CONFIG-->
-
 <script src="/static/supabase-config.js?v=31"></script>
 
-
 <!--MAIN IRAA APPLICATION-->
-
 <script src="/static/app.js?v=7"></script>
 
-
 <!--IRAA V1 VOICE ENGINE
-    This file will be created/updated in the next step.
- -->
+    This file will be created/updated in the next step.-->
 
 <script src="/static/voice.js?v=1"></script>
-
-
 </body>
-
 </html>
