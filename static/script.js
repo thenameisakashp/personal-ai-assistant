@@ -1003,36 +1003,25 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener(
         "keydown",
         event => {
-
             if (
                 event.key !== "Enter"
             ) {
                 return;
             }
-
-
             const active =
                 document.activeElement;
-
-
             if (!active) {
                 return;
             }
-
-
             if (
                 active.id ===
                     "login-email" ||
                 active.id ===
                     "login-password"
             ) {
-
                 loginUser();
-
                 return;
             }
-
-
             if (
                 active.id ===
                     "signup-name" ||
@@ -1043,24 +1032,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 active.id ===
                     "signup-confirm-password"
             ) {
-
                 signupUser();
             }
         }
     );
 
-
-    /* =========
-       START
-       ========== */
+    /* START */
 
     showLogin();
-
     checkCurrentUser();
-
-
     console.log(
         "Iraa: Authentication system ready."
     );
-
 });
