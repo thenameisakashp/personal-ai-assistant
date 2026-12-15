@@ -961,9 +961,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================================
-       AUTH STATE
-       ===================================================== */
+    /*AUTH STATE*/
 
     supabaseClient.auth.onAuthStateChange(
         (event, session) => {
@@ -994,11 +992,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
     );
-
-
-    /* =====================================================
-       ENTER KEY
-       ===================================================== */
+    /*ENTER KEY */
 
     document.addEventListener(
         "keydown",
