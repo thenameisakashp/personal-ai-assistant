@@ -933,34 +933,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 window.location.href =
                     "/app";
-
             } else {
-
                 console.log(
                     "Iraa: No active session"
                 );
-
                 /*
                  Stay on Login page.
                  Do NOT touch #app.
                 */
-
                 showLogin();
             }
-
-
         } catch (error) {
-
             console.error(
                 "Iraa session error:",
                 error
             );
-
             showLogin();
         }
     }
-
-
     /*AUTH STATE*/
 
     supabaseClient.auth.onAuthStateChange(
