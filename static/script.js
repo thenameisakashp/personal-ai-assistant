@@ -897,33 +897,24 @@ document.addEventListener("DOMContentLoaded", () => {
     async function checkCurrentUser() {
 
         try {
-
             console.log(
                 "Iraa: Checking current Supabase session..."
             );
-
-
             const {
                 data,
                 error
             } =
                 await supabaseClient.auth
                     .getSession();
-
-
             if (error) {
                 throw error;
             }
-
-
             if (
                 data?.session?.user
             ) {
-
                 console.log(
                     "Iraa: Active session found"
                 );
-
                 /*
                  If already logged in,
                  go directly to the separate app.
