@@ -3086,26 +3086,19 @@ body {
 
     background: rgba(142, 145, 180, 0.30) !important;
 }
-
 .auth-divider p {
     margin: 0 !important;
-
     color: rgba(210, 210, 230, 0.68) !important;
-
     font-size: 13px !important;
-
     font-weight: 500 !important;
-
     line-height: 1 !important;
 }
 
 /* MOBILE */
 @media (max-width: 600px) {
-
     .social-login {
         height: 54px !important;
     }
-
     .social-text {
         font-size: 15px !important;
     }
