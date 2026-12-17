@@ -892,9 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 
-    /* =====================================================
-       SESSION CHECK
-       ===================================================== */
+    /* SESSION CHECK */
 
     async function checkCurrentUser() {
 
@@ -952,7 +950,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
     /*AUTH STATE*/
-
     supabaseClient.auth.onAuthStateChange(
         (event, session) => {
 
